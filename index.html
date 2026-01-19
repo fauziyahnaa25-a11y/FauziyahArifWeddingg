@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --white:#ffffff;
+  --blue:#eaf4fb;
+  --gold:#e3c37a;
+  --text:#444;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Patrick Hand', cursive;
+  background:var(--white);
+  color:var(--text);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.hidden{display:none}
+
+section{
+  min-height:100vh;
+  padding:60px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* BACKGROUND SECTION */
+.bg1{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-1.jpg') center/cover}
+.bg2{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-2.jpg') center/cover}
+.bg3{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-3.jpg') center/cover}
+.bg4{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-4.jpg') center/cover}
+.bg5{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-5.jpg') center/cover}
+.bg6{background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.85)),url('bg-6.jpg') center/cover}
+
+/* FRAME */
+.frame{
+  border:2px solid #cfe4f1;
+  border-radius:30px;
+  padding:28px;
+  max-width:420px;
+  background:rgba(255,255,255,.9);
+}
+
+/* TITLE */
+h2{color:var(--gold)}
+
+/* BUTTON */
+button,a.btn{
+  background:var(--gold);
+  border:none;
+  padding:14px 36px;
+  border-radius:40px;
+  font-family:'Patrick Hand';
+  font-size:18px;
+  color:#fff;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+/* COVER */
+#cover{
+  height:100vh;
+  background:
+    linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)),
+    url('cover-bg.jpg') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#cover img{max-width:300px}
+
+/* TAMU */
+.tamu{
+  margin-bottom:18px;
+  font-size:18px;
+}
+
+/* COUPLE NAME */
+.couple-wrapper{
+  margin-bottom:20px;
+  animation:coverFade 1.8s ease forwards;
+}
+
+@keyframes coverFade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.line{
+  width:120px;
+  height:1px;
+  background:var(--gold);
+  margin:12px auto;
+  opacity:.8;
+}
+
+.couple-name{
+  font-family:'Playfair Display', serif;
+  font-size:38px;
+  letter-spacing:3px;
+  color:var(--gold);
+  animation:glow 3s ease-in-out infinite;
+}
+
+@keyframes glow{
+  0%,100%{text-shadow:0 0 0 rgba(227,195,122,0)}
+  50%{text-shadow:0 0 12px rgba(227,195,122,.45)}
+}
+
+.couple-sub{
+  font-size:15px;
+  letter-spacing:2px;
+  margin-top:6px;
+}
+
+/* COUNTDOWN */
+.timer{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+.timer div{
+  background:var(--blue);
+  padding:12px;
+  border-radius:16px;
+  width:75px;
+}
+
+/* FLOWER */
+.flower{
+  position:fixed;
+  top:-50px;
+  font-size:18px;
+  animation:fall linear infinite;
+  opacity:.3;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<div id="cover">
+  <div>
+    <div class="tamu">
+      Welcome To Our Wedding,<br>
+      <b id="namaTamu">Tamu Undangan</b>
+    </div>
+
+    <div class="couple-wrapper">
+      <div class="line"></div>
+      <div class="couple-name">Arif & Fauziyah</div>
+      <div class="line"></div>
+      <div class="couple-sub">Wedding Invitation</div>
+    </div>
+
+    <img src="cover.png"><br><br>
+    <button onclick="openInvite()">Buka Undangan</button>
+  </div>
+</div>
+
+<div id="isi" class="hidden">
+
+<section class="bg1">
+  <div class="frame">
+    بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ<br><br>
+    Dengan memohon rahmat Allah SWT, kami mengundang
+    <b id="namaTamu2"></b> untuk menghadiri pernikahan kami.
+  </div>
+</section>
+
+<section class="bg2">
+  <div>
+    <h2>My Wedding Day</h2>
+    <div class="timer">
+      <div><b id="d">0</b><br>Hari</div>
+      <div><b id="h">0</b><br>Jam</div>
+      <div><b id="m">0</b><br>Menit</div>
+      <div><b id="s">0</b><br>Detik</div>
+    </div>
+  </div>
+</section>
+
+<section class="bg3">
+  <div class="frame">
+    <h2>Bride & Groom</h2>
+    <b>Fauziyah Nur Ayu A.</b><br>
+    Putri dari Bapak <b>Syaiful</b><br>
+    & Ibu <b>Bibit Ayu</b>
+    <br><br>
+    &<br><br>
+    <b>Samsul Ma’arif Edy Karimuliya</b><br>
+    Putra dari Bapak <b>Edy Sudarmanto</b><br>
+    & Ibu <b>Rachmawati</b>
+  </div>
+</section>
+
+<section class="bg6">
+  <div class="frame">
+    <h2>Our Love Story</h2>
+    <p>
+     Tahun 2018, kami pernah berada di satu sekolah yang sama. Saat itu, kami belum menyadari bahwa semesta sedang menyimpan cerita indah untuk kami di masa depan. <br><br>
+      Hingga akhirnya, di tahun 2025, takdir kembali mempertemukan kami lewat media sosial. Berawal dari saling mengikuti di TikTok, berlanjut dengan pesan sederhana, hingga tumbuh rasa dekat yang membawa kami pada sebuah hubungan.<br><br>
+      Di akhir tahun 2025, dengan penuh keyakinan dan restu keluarga, kami memutuskan untuk bertunangan.<br><br>
+      Dan pada 3 April 2026, kami mengikat janji suci pernikahan untuk melangkah bersama selamanya.
+    </p>
+  </div>
+</section>
+
+<section class="bg4">
+  <div class="frame">
+    <b>Akad Nikah</b><br>08.00 WIB<br><br>
+    <b>Ramah Tamah</b><br>13.00 – 15.00 WIB<br><br>
+    <a class="btn" href="https://maps.app.goo.gl/czWdgAvbVsLKvdaR8?g_st=ic" target="_blank">
+      📍 Google Maps
+    </a>
+  </div>
+</section>
+
+<section class="bg5">
+  <div class="frame">
+    Terima kasih sudah menjadi bagian dari hari bahagia kami.💗<br><br>
+    With Love,<br>
+    Arif & Fauziyah
+  </div>
+</section>
+
+</div>
+
+<script>
+// NAMA TAMU
+const p=new URLSearchParams(location.search)
+const t=p.get("nama")?.replace(/\+/g," ") || "Tamu Undangan"
+namaTamu.innerText=t
+namaTamu2.innerText=t
+
+function openInvite(){
+  cover.style.display="none"
+  isi.classList.remove("hidden")
+  musik.play().catch(()=>{})
+  flowerFall()
+}
+
+// COUNTDOWN
+const target=new Date("April 3, 2026 08:00:00").getTime()
+setInterval(()=>{
+  const now=Date.now()
+  const sisa=target-now
+  if(sisa<0)return
+  d.innerText=Math.floor(sisa/86400000)
+  h.innerText=Math.floor((sisa%86400000)/3600000)
+  m.innerText=Math.floor((sisa%3600000)/60000)
+  s.innerText=Math.floor((sisa%60000)/1000)
+},1000)
+
+// FLOWER
+function flowerFall(){
+  setInterval(()=>{
+    const f=document.createElement("div")
+    f.className="flower"
+    f.innerText="❀"
+    f.style.left=Math.random()*100+"vw"
+    f.style.animationDuration=6+Math.random()*6+"s"
+    document.body.appendChild(f)
+    setTimeout(()=>f.remove(),12000)
+  },400)
+}
+</script>
+
+</body>
+</html>
